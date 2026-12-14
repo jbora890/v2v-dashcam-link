@@ -4,6 +4,8 @@
 
 [Read the 40-page study guide](Context_Aware_Reasoning_for_V2V_Communication_Using_Agentic_AI.pdf) for the architecture, examples from **data1_3veh**, agent rules, evaluation and proposed hardware designs. Download the PDF to access the four CSV attachments.
 
+[External detection evaluation](Evaluation/External_Detection_Results.pdf) covers **2,133 images from three public datasets**. See the [score table](Evaluation/external_scores.csv) or [reproduction instructions](#external-detection-evaluation) for the exact splits and scoring method.
+
 ## Start the player
 
 Use Git LFS to download the Windows player and video sets. After cloning, run `git lfs pull` from the project root. See [Windows setup and commands](#run-in-vs-code-on-windows) for the Python environment.
@@ -167,7 +169,7 @@ These thresholds are prototype choices. Occlusion, shadows, changes in viewpoint
 
 The sender retries a pending warning at 250 ms intervals for up to two seconds, using its own clock. The receiver checks freshness with its own echoed clock and acknowledges duplicate packets without repeating an alert. **ACK** measures the elapsed time from the first send to the acknowledgment, including retries and processing time. It cannot measure one-way network latency. **Unconfirmed** means no acknowledgment arrived before the deadline or the session ended. It does not establish whether the other laptop received the packet.
 
-The camera evaluation matched three of three labeled vehicle boxes, two of two pedestrian boxes and six of seven pothole boxes across nine held-out frames. The guide includes the results and the missed detection on page 25. Run `camera-eval` to regenerate the summary and error CSVs.
+The original camera check matched three of three labeled vehicle boxes, two of two pedestrian boxes and six of seven pothole boxes across nine held-out frames. The guide includes the results and the missed detection on page 25. Run `camera-eval` to regenerate this small, region-specific check. The broader full-image evaluation below uses separate public data.
 
 ## Run in VS Code on Windows
 
@@ -222,6 +224,27 @@ The app runs `Models/road_users.onnx`, exported from Ultralytics' pretrained `yo
 For imported footage, `Models/pothole_roads.onnx` adds a single-class YOLOv8s detector trained by Peter Haddad. It is the published `best.onnx` from revision `da7747eea7abb4319a0f55961f31809a16c1b10a`, SHA-256 `91dd7de7a110c61314ea19a958fcc85c7b3461cc6d60d87fefc08b41ac6e32c5`. Choosing a previously imported video rebuilds its index once after this update. [Model card and weights](https://huggingface.co/peterhdd/pothole-detection-yolov8) · [Bundled license](Models/pothole_roads.LICENSE.txt)
 
 The camera evaluation uses a small, manually labeled sample of the bundled videos. It scores one-to-one bounding box matches at IoU ≥ 0.5 in the central lower image region and reports separate calibration and held-out rows. The held-out sample contains three frames per class. Sparse vehicle labels allow two comparisons of track identity. Pothole and pedestrian samples do not support an ID-switch estimate. The sample measures the supplied clips. The video-only pothole results use image coordinates. The simulation reports potholes in the shared road's metre-based frame. The packet associator can match independent observations once their positions and headings are supplied in that common frame.
+
+## External detection evaluation
+
+The [benchmark script](Evaluation/external_detection.py) runs the same OpenCV detector branches as the import scanner, without fitting weights or changing thresholds. It scores full images before tracking, alert rules and networking. The [report](Evaluation/External_Detection_Results.pdf) includes the per-image counts, input hashes and size breakdown as attachments. Download it to access them.
+
+To repeat the run, place these four files in a separate data folder. Retain the source archives and respect each dataset's terms.
+
+| Local name | Source | Sample |
+| --- | --- | --- |
+| `bdd.zip` | [BDD100K validation JPEGs, Hirundo mirror](https://huggingface.co/datasets/hirundo-io/bdd100k-val/blob/0814ee5058ad4bbf0a0c4c7301d1720a95b289e4/bdd100k_val_hirundo.zip) | 1,000 of 10,000 validation frames |
+| `bddlabels.json` | [BDD100K samples.json, dgural mirror](https://huggingface.co/datasets/dgural/bdd100k/blob/c2e7f266756bcd07b87f1a45a35937c8eac20241/samples.json) | Same frames, grouped vehicle and person boxes, including riders |
+| `india.zip` | [RDD2022, Figshare v1](https://doi.org/10.6084/m9.figshare.21431547.v1), inner `RDD2022/India.zip` | 1,000 of 7,706 labeled training images, D40 only. The challenge test labels are unavailable. |
+| `potholes.zip` | [Annotated Potholes Image Dataset, Kaggle v1](https://www.kaggle.com/datasets/chitholian/annotated-potholes-dataset/versions/1) | All 133 images listed under `test` in `splits.json` |
+
+After installing project dependencies, replace the example data path and run from the project root.
+
+```powershell
+.venv\Scripts\python.exe -B Evaluation\external_detection.py --data C:\datasets\v2v
+```
+
+Results go to `03_Detection_Reports/External` by default. For the two 1,000-image samples, the script sorts basenames by SHA-256 of `v2v-eval-2026:` followed by the filename, then takes the first 1,000. It includes images with no target labels. The CSVs report proportions from 0 to 1. A match requires IoU ≥ 0.50 for precision, recall and F1. Average precision uses the scores that passed the application's thresholds. The datasets differ in labels and scene composition, so interpret each row separately. Prior exposure of the pretrained models to individual images is unknown.
 
 ## Earlier simulation-based LAN replay
 
