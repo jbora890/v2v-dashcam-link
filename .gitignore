@@ -2,6 +2,25 @@
 __pycache__/
 *.py[cod]
 
-# Created by the player when importing videos or running a session.
-/03_Detection_Reports/ImportedVideos/
-/03_Detection_Reports/VideoLink/
+# The player and Windows build need the three bundled tracking indexes.
+# All other files here are local scans, session logs and exported results.
+/03_Detection_Reports/*
+!/03_Detection_Reports/VideoIndex/
+/03_Detection_Reports/VideoIndex/*
+!/03_Detection_Reports/VideoIndex/Class1_Vehicles.csv
+!/03_Detection_Reports/VideoIndex/Class2_Pedestrians.csv
+!/03_Detection_Reports/VideoIndex/Class3_Potholes.csv
+
+# Retired demos and earlier documents may still be present locally.
+/Archive/
+/V2V Video Prompts.html
+/V2V_Dashcam_Link_Teammate_Guide.pdf
+/V2V_Full_Project_Report_Updated.pdf
+/Videos/V1_Leader.mp4
+/Videos/V1_Leader_40sec.mp4
+/Videos/V1_NewDrive_26s.mp4
+/Videos/V2_Follower.mp4
+/Videos/V2_Follower_40sec.mp4
+/Videos/V2_NewDrive_26s.mp4
+/Videos/V3_Opposite.mp4
+/Videos/real_all.mp4

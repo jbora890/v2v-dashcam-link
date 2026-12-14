@@ -1,4 +1,12 @@
-# V2V Dashcam Link
+# Context Aware Reasoning for V2V Communication Using Agentic AI
+
+**V2V Dashcam Link** lets two or three vehicles exchange observations from recorded video. Each receiver uses road context, timing and camera evidence to decide which hazards to show its driver. Positions are simulated.
+
+[Read the 40-page study guide](Context_Aware_Reasoning_for_V2V_Communication_Using_Agentic_AI.pdf) for the architecture, examples from **data1_3veh**, agent rules, evaluation and proposed hardware designs. Download the PDF to access the four CSV attachments.
+
+## Start the player
+
+Use Git LFS to download the Windows player and video sets. After cloning, run `git lfs pull` from the project root. See [Windows setup and commands](#run-in-vs-code-on-windows) for the Python environment.
 
 Double-click **V2V Dashcam Link.exe** on Windows or run `.venv\Scripts\python.exe video_link.py`. One player supports both two and three vehicles. Every recording is checked for vehicles, pedestrians and potholes.
 
@@ -8,31 +16,31 @@ Select the vehicle count, then choose a folder in **Video set**. The player assi
 
 | Mode | Video set | Recordings | Suggested demo setting |
 | --- | --- | --- | --- |
-| [3 vehicles](03_Detection_Reports/Review/video-sets-three.png) | [data1_3veh](Videos/data1_3veh) | Photographic series, 40 seconds | 40 s crossing · opposite directions |
+| 3 vehicles | [data1_3veh](Videos/data1_3veh) | Photographic series, 40 seconds | 40 s crossing · opposite directions |
 | 3 vehicles | [data2_3veh](Videos/data2_3veh) | The three 40-second videos with (1) in their names | 40 s crossing · opposite directions |
-| [2 vehicles](03_Detection_Reports/Review/video-sets-two.png) | [data3_2veh](Videos/data3_2veh) | Steady pair, 10 seconds | V2 follows V1 in the same lane |
+| 2 vehicles | [data3_2veh](Videos/data3_2veh) | Steady pair, 10 seconds | V2 follows V1 in the same lane |
 | 2 vehicles | [Ford_SameRoad](Videos/Ford_SameRoad) | Michigan dashcams, 40 seconds | Unknown road relationship for review |
 
 Click **Play**, **Host session** or **Join session** to start scanning. The first scan can take several minutes per recording. Only cameras assigned to this laptop are scanned. Cancel returns to setup and keeps completed scans cached. With **Unknown road relationship** selected, two-vehicle sessions exchange reports without driver warnings.
 
 To add a set, put one video per camera into a new subfolder of `Videos` beside the player. Use names such as `V1.mp4`, `V2_Follower.mp4` and, for three vehicles, `V3_Opposite.mp4`. Return to Setup or reopen the player to refresh the lists. Incomplete sets and folders with duplicate camera numbers remain available through the individual video lists. If you copy only the executable, the three bundled examples and **Choose video…** still work.
 
-The [archive](Archive) keeps the old two-camera executable, the animation and the annotated ALL_obs replay outside the active video lists. The original [ALL_obs recording](Videos/ALL_obs.mp4) and its detection reports remain in place.
-
 ## Try three vehicles on one laptop
 
 1. Click **3 vehicles**. Keep **One laptop · V1 + V2 + V3** selected.
-2. For a quick check, leave **Damaged road**, **Crossing** and **Highway** selected. You can also pick recordings in the project's `Videos` folder from the lists, or click **Choose video…** to open other files. Each vehicle needs a different recording. Imported videos are scanned once and the results are cached locally.
-3. For the three bundled examples, select **V2 follows V1 · V3 oncoming** and click **Play all three videos**. V2 can warn about V1's pothole while V3 monitors the report from the other lane. For the tested 40-second recordings, select **data2_3veh** and use the default **40 s crossing · opposite directions**. Its 300 m radio range and simulated stops on either side of the crossing keep V1 and V3 in contact while the pedestrian crosses.
+2. To follow the study guide, select **data1_3veh** and **40 s crossing · opposite directions**. Leave **Pedestrians affect all lanes** and **Match reports** enabled.
+3. Click **Play all three videos**. Watch V1's pothole near 9.79 s. V2 follows the affected lane and V3 approaches in the other lane. At 16.75 s, compare their decisions for a pedestrian.
 4. Press **Space** to pause or resume. Open **Review → Alert history** to see each route, score, delivery status and decision. Select a row for the reason and simulated distance. **Export CSV** saves the current view. **Setup → 2 vehicles** returns to the original pair mode.
 
-In a local replay of the three 40-second `(1)` recordings with the crossing preset, all 48 addressed reports were acknowledged. V2 warned for V1's pothole at 10.54 s. It monitored a second pothole at 19.33 s with a score of 57.74%, below the 60% warning threshold. V3 warned for V1's pedestrian reports at 17.00 s and 25.75 s. V1 warned for V3's pedestrian report at 29.54 s.
+The guide's **data1_3veh** replay sent 28 reports to two peers each. All 56 deliveries were acknowledged. Recipients chose **WARN** 14 times and **MONITOR** 42 times. These are decisions in a local replay. They do not measure detection accuracy or radio range.
+
+For a quick check without an initial scan, use the bundled **Damaged road**, **Crossing** and **Highway** clips with **V2 follows V1 · V3 oncoming**.
 
 ### See two reports become one driver warning
 
-1. In **3 vehicles**, select `Videos / V1.mp4` for V1, `Videos / V2.mp4` for V2 and **Highway** for V3. Select **V3 follows V1 and V2** and leave **Match reports** checked. [View these settings](03_Detection_Reports/Review/fleet-three-input.png).
-2. Play the videos. At about 2.71 s V1 reports a pothole. Around 8 s watch [V3's amber banner](03_Detection_Reports/Review/fleet-triple.png) for **V1 + V2**.
-3. Open [Review → Alert history](03_Detection_Reports/Review/fleet-three-review.png). In the [saved local replay](03_Detection_Reports/Review/fleet-three-demo.csv), V2 → V3 at 7.79 s produced **WARN**, then V1 → V3 at 7.96 s produced **MERGED**. V3 issued one pedestrian warning. All 12 messages through 8.5 s were acknowledged.
+1. In **3 vehicles**, select `Videos / V1.mp4` for V1, `Videos / V2.mp4` for V2 and **Highway** for V3. Select **V3 follows V1 and V2** and leave **Match reports** checked.
+2. Play from the beginning. Around 8 s, watch V3's banner for **V1 + V2**.
+3. Open **Review → Alert history**. In the example on page 20 of the study guide, V2 → V3 at 7.79 s produced **WARN**, then V1 → V3 at 7.96 s produced **MERGED**. V3 issued one pedestrian warning.
 
 This example uses a separate highway recording as V3. The two pedestrian reports fall within the demo's matching limits. That result cannot establish that the cameras saw the same physical person.
 
@@ -72,32 +80,14 @@ Click **Host session** first, then **Join session** on each guest. Press **Play*
 
 ## Two-vehicle mode
 
-The examples below use **2 vehicles** with its own road context selector.
+### See V2 decide whether to warn its driver
 
-## Try the 40-second leader and follower videos
+1. Choose **2 vehicles → One laptop**. Open [ALL_obs.mp4](Videos/ALL_obs.mp4) for V1 and choose **Highway** for V2.
+2. Set **V2 follows V1 in the same lane** and click **Play both videos**.
+3. Open **Review → Alert history**. Select a pedestrian report and compare V1's evidence with V2's decision. **Route** shows which vehicle sent the report and **Agent** shows the receiver's response.
+4. Return to **Setup** and replay with **Separate roads**. V2 now chooses **IGNORE**. With **Unknown road relationship**, V2 keeps reports for review without a driver warning.
 
-The times and scores in the saved replay below were recorded with the original two-model scanner. Rescanning an imported video with the additional pothole detector can change its track numbers, warning times and counts.
-
-1. In **One laptop**, use **Choose video…** to select `Videos/V1_Leader_40sec.mp4` for V1 and `Videos/V2_Follower_40sec.mp4` for V2. Git LFS downloads both recordings into the `Videos` folder.
-2. Set **Road context (demo)** to **V2 follows V1 in the same lane**, then click **Play both videos**. Leaving the context at **Unknown** enables review only.
-3. Watch V2's amber banner, then open [Review → Alert history](03_Detection_Reports/Review/review-40s.png). An **Update** row shows how the receiver reassessed the same object after its detection score improved.
-
-| V1 report | V2 first chose MONITOR | V2 chose WARN after the update |
-| --- | --- | --- |
-| Pothole #19 | 18.33 s · 41.84% | 18.71 s · 77.37% |
-| Pedestrian #29 | 29.08 s · 59.06% | [29.21 s · 62.71%](03_Detection_Reports/Review/update-702.png) |
-
-The [local replay](03_Detection_Reports/Review/40s-demo.csv) delivered ten initial messages and two updates. After the amber banner expires, the last warning and its video time remain visible in grey. These results describe this pair of clips and do not establish real-world hazard detection accuracy.
-
-## See V2 decide whether to warn its driver
-
-1. In **One laptop**, click **Choose video…** for Vehicle 1 and open [Videos/ALL_obs.mp4](Videos/ALL_obs.mp4). Choose **Highway** for Vehicle 2.
-2. Set **Road context (demo)** to **V2 follows V1 in the same lane** and click **Play both videos**. See the [setup screen](03_Detection_Reports/Review/agent-setup.png).
-3. At 2.00 seconds V1 reports a pedestrian. V2's amber driver banner shows **Pedestrian ahead** and **Watch for the pedestrian. Be ready to stop.** V1 shows **Delivered** and **V2 chose WARN**. The banner expires even if you pause.
-4. Click **Review → Alert history**. Select **person #1** to see [V1's evidence and V2's decision](03_Detection_Reports/Review/agent-review.png). The **Route** column shows who sent each report. The **Agent** column shows what the receiver decided.
-5. Return to **Setup**, change the context to **Separate roads** and play again. The [same pedestrian report arrives](03_Detection_Reports/Review/agent-ignore.png) and V2 chooses **IGNORE**.
-
-The videos are independent recordings without shared positions, heading or lane data. The setting supplies a hypothetical road relationship for this demonstration. The default **Unknown road relationship** keeps reports for review without activating a driver warning. The app cannot infer that two cameras see the same hazard from matching track numbers or video times.
+The videos are independent recordings. The setting supplies a hypothetical road relationship. Matching track numbers or video times alone cannot establish that two cameras saw the same hazard.
 
 ### Receiver decisions
 
@@ -115,24 +105,14 @@ For this prototype, **WARN** requires a sender ahead in the same lane, a detecto
 
 Each accepted warning expires five seconds after the receiver approves it. Duplicate packets keep the original expiry. A second pothole report while a pothole warning is active receives **MONITOR**. In both playback modes, a higher-priority warning interrupts immediately. Pedestrians take priority over vehicles, then potholes. Equal-priority warnings are shown in arrival order while their own five-second timers are still running. Review retains each decision until replay or setup.
 
-The two-process UDP test on one laptop used the clips above. V1 sent four reports and V2 sent one in each run. The test checks decisions and delivery on these recordings.
-
-| Road context and test log | Delivered | WARN | MONITOR | IGNORE |
-| --- | ---: | ---: | ---: | ---: |
-| [V2 follows V1](03_Detection_Reports/Review/agent-v1_leads.csv) | 5 | 2 | 3 | 0 |
-| [Separate roads](03_Detection_Reports/Review/agent-separate.csv) | 5 | 0 | 0 | 5 |
-| [Unknown](03_Detection_Reports/Review/agent-unknown.csv) | 5 | 0 | 5 | 0 |
-
-V2 warned for the pedestrian at 2.00 seconds and the approaching car at 4.83 seconds in the first run. It kept two pothole reports with scores of 48.7% and 54.0% for review. V1 kept the report from V2 for review because V2 was behind it in this scenario.
-
-## Try it on one laptop
+### Try the bundled clips
 
 1. Choose **One laptop**, set **V2 follows V1 in the same lane** and click **Play both videos**. The default videos are **Damaged road** for Vehicle 1 and **Crossing** for Vehicle 2. Each vehicle has its own local UDP socket.
 2. Press **Space** near 6.3 seconds. On **Damaged road**, frame 152 has detections in all three categories. The distant traffic and people do not meet the forward warning rules. The potholes do.
 3. Read **In view** for counts in the current frame. Green boxes mark observations. Amber boxes mark tracks that triggered a camera report. The separate amber driver banner shows a current warning approved by the receiver. The number after # identifies the object within that video.
 4. Read **V1 → V2** for reports sent by Vehicle 1 to Vehicle 2. **V2 → V1** is the return direction. Each row shows the latest report and cumulative counts by class. Use **Setup** or **Esc** to return to video selection.
 
-On **Damaged road**, watch the white van near the end. Vehicle 1 sends **Approaching vehicle #116** at frame 226 (9.38 seconds). The amber box stays visible through frame 240. The [local delivery log](03_Detection_Reports/VideoIndex/udp_approaching_vehicle_test.csv) records one vehicle warning and 16 pothole warnings from Vehicle 1, all acknowledged by Vehicle 2.
+On **Damaged road**, watch the white van near the end. Vehicle 1 sends **Approaching vehicle #116** at frame 226 (9.38 seconds). The amber box stays visible through frame 240.
 
 ## Review a warning or a missed alert
 
@@ -143,19 +123,13 @@ Click **Review** above the video. Opening it on Vehicle 1 pauses playback. On Ve
 - The still image highlights the selected object. Dashed lines mark the usual forward area. Reviewing an older frame does not move either video or resend a warning. When using two laptops, only the local video is available for previews.
 - **Export CSV** saves the selected table. Export before you click **Replay** or **Setup**. Alert history includes message IDs, attempt counts, acknowledgment time, receiver action and reason, road context and age bound at receipt. Both times are in milliseconds. The **In view** table contains the current frame's detections and reasons. Pixel coordinates refer to the original video.
 
-For an example, see the [pedestrian alert](03_Detection_Reports/Review/pedestrian.png) and the [objects in frame 52](03_Detection_Reports/Review/observations.png).
-
-In a two-process [localhost test](03_Detection_Reports/Review/loopback.csv), Vehicle 1 played `real_all.mp4` and Vehicle 2 played `ALL_obs.mp4`. All 36 warnings from Vehicle 1 and all 4 from Vehicle 2 had matching sent, received and delivered records. This checks communication on one laptop. The warning counts are model outputs and have not been scored against ground truth for these recordings.
-
 ## Test another recording
 
-To reproduce the pothole warning in the Steady clips, select **2 vehicles → Video set → data3_2veh**. Select **V2 follows V1 in the same lane** and play from the start. In a local UDP replay, V2 displayed **Possible pothole** at 2.38 s (frame 58). At frame 108 the visible pothole still has a box and the last warning appears in grey. [Replay log](03_Detection_Reports/Review/steady-pothole.csv)
+To reproduce the pothole warning in the Steady clips, select **2 vehicles → Video set → data3_2veh**. Select **V2 follows V1 in the same lane** and play from the start. In a local UDP replay, V2 displayed **Possible pothole** at 2.38 s (frame 58).
 
 For real footage of two separate cars on the same Michigan road, import `Videos/Ford_SameRoad/V1.mp4` and `Videos/Ford_SameRoad/V2.mp4`. Both clips cover the same 40 seconds. Lane positions vary during the drive. [Footage source and timestamps](Videos/Ford_SameRoad/SOURCE.md)
 
 Click **Choose video…** beside either vehicle. Choose an MP4 or another local video supported by OpenCV, wait for the scan to finish, then start the session. Each vehicle must choose a different recording. To try all three warning types from one sender, select [Evaluation/mixed-road-test.mp4](Evaluation/mixed-road-test.mp4) for Vehicle 1 and leave Vehicle 2 on **Crossing**.
-
-For the pedestrian test, choose **Videos/ALL_obs.mp4** for Vehicle 1 and **Highway** for Vehicle 2. At 2.00 seconds (frame 49), Vehicle 1 sends **Pedestrian ahead #1**. Pause near frame 52 to see the amber box and the matching **Received** message on Vehicle 2. The [local replay log](03_Detection_Reports/ALL_obs_tracking/udp_delivery.csv) also records the later vehicle and pothole warnings. The repository includes this [test recording](Videos/ALL_obs.mp4) as a separate file you can open in the player.
 
 The test file joins frames 90–135 of Highway, 90–150 of Crossing and 14–65 of Damaged road at 24 fps. These are separate scenes from the supplied videos. This checks import, detection and delivery in one file. It does not measure performance on an independent road.
 
@@ -193,7 +167,7 @@ These thresholds are prototype choices. Occlusion, shadows, changes in viewpoint
 
 The sender retries a pending warning at 250 ms intervals for up to two seconds, using its own clock. The receiver checks freshness with its own echoed clock and acknowledges duplicate packets without repeating an alert. **ACK** measures the elapsed time from the first send to the acknowledgment, including retries and processing time. It cannot measure one-way network latency. **Unconfirmed** means no acknowledgment arrived before the deadline or the session ended. It does not establish whether the other laptop received the packet.
 
-The [two-process test log](03_Detection_Reports/VideoIndex/udp_mixed_video_test.csv) shows nine acknowledgments from Vehicle 2 for the mixed file, covering two vehicle, one pedestrian and six pothole warnings. Vehicle 1 acknowledged three warnings from Crossing. These counts measure message delivery. The [camera sample](03_Detection_Reports/VideoIndex/camera_evaluation_summary.csv) separately matched 3 of 3 labeled vehicle boxes, 2 of 2 pedestrian boxes and 6 of 7 pothole boxes across nine held-out frames. Only the labeled class and region in each frame were scored. One missed pothole is visible in the [error report](03_Detection_Reports/VideoIndex/camera_evaluation_errors.csv).
+The camera evaluation matched three of three labeled vehicle boxes, two of two pedestrian boxes and six of seven pothole boxes across nine held-out frames. The guide includes the results and the missed detection on page 25. Run `camera-eval` to regenerate the summary and error CSVs.
 
 ## Run in VS Code on Windows
 
@@ -239,7 +213,7 @@ For optional LLM proposals, run a local Ollama server with an installed model an
 | Road evaluation | `road_evaluation_summary.csv`, `road_evaluation_ticks.csv` and `road_evaluation_udp.csv` compare 18 runs across six scenarios and three network modes |
 | Camera evaluation | `camera_evaluation_summary.csv` and `camera_evaluation_errors.csv` score the tracking boxes against `Evaluation/camera_labels.json` |
 
-Each offline video run gets a new tracking directory under `03_Detection_Reports`. The app uses the verified three-category CSVs under `03_Detection_Reports/VideoIndex` for the bundled clips. The camera evaluation uses the most recent tracking run or bundled index for each clip.
+The three `Class*.csv` files in `03_Detection_Reports/VideoIndex` are inputs for the bundled clips and Windows build. The camera evaluation uses the most recent tracking run or bundled index for each clip. Each offline run creates a new tracking directory. Scans, session logs, review exports and generated reports under `03_Detection_Reports` stay local.
 
 The app runs `Models/road_users.onnx`, exported from Ultralytics' pretrained `yolo11n.pt` at 640 pixels, for vehicles and people. It also runs `Models/pothole_demo.onnx`, a third-party YOLO11n road-damage model exported by Rishabh Aryan, and selects its `Pothole` class. The latter model's SHA-256 is `508ee3e7fa3c36a61e5ab5103202543a1bd1bd87dc7bd1d4ec0ef38ef4f024ff`. [Model source and validation results](https://github.com/Rishabh-bgp/machine-learning-part-3)
 
@@ -262,8 +236,6 @@ Put the project and Python dependencies on both laptops. Connect them to the sam
 ```
 
 Look for `Warning` on the ego terminal. Match the `message_id` in the `sent`, `received` and `approved_warning` records in `03_Detection_Reports/lan-lead.jsonl` and `03_Detection_Reports/lan-ego.jsonl`. The default lead sends three copies of the same packet to exercise duplicate suppression. Repeat with `--scenario crossing` and `--scenario pothole`. Swap `ego` and `lead` roles and keep each laptop's own ID, IP and port to verify the return direction. The receiver checks freshness against its own clock. Synchronize both clocks and use `--clocks-synced` on the receiver if recording one-way latency.
-
-`03_Detection_Reports/lan_loopback_verification.csv` records six two-process exchanges run on one Windows machine, covering the three obstacle classes in both directions. The physical Wi-Fi run is the final acceptance check.
 
 ## Milestone verification
 
