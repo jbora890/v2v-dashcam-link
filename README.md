@@ -2,6 +2,8 @@
 
 **V2V Dashcam Link** lets two or three vehicles exchange observations from recorded video. Each receiver uses road context, timing and camera evidence to decide which hazards to show its driver. Positions are simulated.
 
+The [project report (Word)](CONTEXT-AWARE%20REASONING%20FOR%20VEHICLE-TO-VEHICLE%20COMMUNICATION%20USING%20AGENTIC%20AI.docx) describes the system and its evaluation. The [24-slide presentation](CONTEXT-AWARE%20REASONING%20FOR%20VEHICLE-TO-VEHICLE%20COMMUNICATION%20USING%20AGENTIC%20AI.pptx) includes the camera detection results and individual model scores. The [22-slide presentation](V2V_Final_Presentation.pptx) explains the hazard-reporting rules and simulator warning thresholds.
+
 [Read the 40-page study guide](Context_Aware_Reasoning_for_V2V_Communication_Using_Agentic_AI.pdf) for the architecture, examples from **data1_3veh**, agent rules, evaluation and proposed hardware designs. Download the PDF to access the four CSV attachments.
 
 [External detection evaluation](Evaluation/External_Detection_Results.pdf) covers **2,133 images from three public datasets**. See the [score table](Evaluation/external_scores.csv) or [reproduction instructions](#external-detection-evaluation) for the exact splits and scoring method.
